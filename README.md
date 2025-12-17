@@ -1,11 +1,45 @@
-<div align="center">
+# NexusPanel Deployment Guide
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+## 🚀 Easy Install (Any Directory)
 
-  <h1>Built with AI Studio</h2>
+You can install NexusPanel in **any** folder (e.g., `/home/username/panel` or `/var/www/panel`). You do not need to be in `/root`.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. **Upload Files**: Upload the project files to any folder on your server.
+2. **Run Installer**: SSH into your server, go to that folder, and run:
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+```bash
+chmod +x install.sh
+sudo ./install.sh
+```
 
-</div>
+**What the script does:**
+*   Installs Node.js & Nginx automatically.
+*   Builds the app *inside* the current folder.
+*   Configures Nginx to point to this specific folder.
+
+---
+
+## 🔐 Default Credentials
+
+*   **Username:** `kevinchde`
+*   **Password:** `Skyfullof2025^`
+
+---
+
+## Manual Build (Optional)
+
+If you cannot run the script, do this manually:
+
+1.  **Install Node.js & Nginx**:
+    ```bash
+    curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+    sudo apt-get install -y nodejs nginx
+    ```
+2.  **Install & Build**:
+    ```bash
+    npm install
+    echo "API_KEY=your_key" > .env
+    npm run build
+    ```
+3.  **Point Nginx to the `dist` folder**:
+    Update your nginx config root to: `/path/to/your/folder/dist`

@@ -1,0 +1,5 @@
+{
+  "name": "NexusPanel",
+  "description": "A next-generation AI-powered server hosting control panel featuring real-time monitoring, intelligent terminal assistance, and log analysis. Optimized for ARM64 and x86 architectures.",
+  "requestFramePermissions": []
+}
